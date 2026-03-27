@@ -1,0 +1,6 @@
+services:
+  parul:
+    image: parul
+    build:
+      context: .
+      dockerfile: ./Dockerfile

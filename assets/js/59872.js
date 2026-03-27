@@ -1,0 +1,19 @@
+jQuery(document).ready(function($){function collectFilters(){const levels=[];const faculties=[];const search=$('#search').val();$('input[name="program_type[]"]:checked').each(function(){levels.push($(this).val());});$('#select-faculty .checkbox-input:checked').each(function(){faculties.push($(this).val());});return{search,levels,faculties};}
+function updateSelectedBadges(){const $tagsWrapper=$('.filter-badge-wrapper .tags');$tagsWrapper.html('');$('input[name="program_type[]"]:checked').each(function(){const label=$('label[for="'+$(this).attr('id')+'"]').text();$tagsWrapper.append(`
+        <div class="tag tag-set3" data-type="program_type" data-id="${$(this).val()}">
+          ${label}
+          <span class="tag-close">
+            <svg width="11" height="11"><path d="M1.5 9.7L10 1.2M10 9.7L1.5 1.2" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+      `);});$('#select-faculty .checkbox-input:checked').each(function(){const label=$('label[for="'+$(this).attr('id')+'"]').text();$tagsWrapper.append(`
+        <div class="tag tag-set3" data-type="faculty" data-id="${$(this).val()}">
+          ${label}
+          <span class="tag-close">
+            <svg width="11" height="11"><path d="M1.5 9.7L10 1.2M10 9.7L1.5 1.2" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+      `);});}
+$(document).on('click','.tag .tag-close',function(){const $tag=$(this).closest('.tag');const type=$tag.data('type');const id=$tag.data('id');if(type==='program_type'){$('input[name="program_type[]"][value="'+id+'"]').prop('checked',false);}else if(type==='faculty'){$('#select-faculty .checkbox-input[value="'+id+'"]').prop('checked',false);}else if(type==='search'){$('#search').val('');}
+fetchPrograms();updateSelectedBadges();});function fetchPrograms(){const data=collectFilters();$.ajax({url:searchFeeAjax.ajax_url,method:'POST',data:{action:'search_fee_programs',nonce:searchFeeAjax.nonce,_ajax_nonce:searchFeeAjax.nonce,search:data.search,levels:data.levels,faculties:data.faculties,context:searchFeeAjax.context,},beforeSend:function(){$('#accordionPossibilities').html('<p>Loading...</p>');},success:function(response){if(response.success){$('#accordionPossibilities').html(response.data.html);}else{$('#accordionPossibilities').html('<p>No programs found.</p>');}},error:function(){$('#accordionPossibilities').html('<p>Error fetching results.</p>');}});}
+$('#search').on('keyup',function(){clearTimeout($.data(this,'timer'));const wait=setTimeout(function(){fetchPrograms();updateSelectedBadges();},300);$(this).data('timer',wait);});$('.checkbox-input').on('change',function(){fetchPrograms();updateSelectedBadges();});$(document).on('click','.expand-all',function(e){e.preventDefault();$('.accordion-button.collapsed').each(function(){$(this).removeClass('collapsed');$(this).attr('aria-expanded','true');$(this).closest('.accordion-item').find('.accordion-collapse').addClass('show');});});$(document).on('click','.collapse-all',function(e){e.preventDefault();$('.accordion-button').each(function(){$(this).addClass('collapsed');$(this).attr('aria-expanded','false');$(this).closest('.accordion-item').find('.accordion-collapse').removeClass('show');});});updateSelectedBadges();});jQuery(document).ready(function($){var $carousel=$('.pu-labs-wrapper');if($carousel.find('.item').length>4){$carousel.owlCarousel({loop:true,margin:16,nav:true,dots:false,responsive:{0:{items:1},600:{items:2},1000:{items:3}}});}else{$carousel.addClass('no-slider');}});

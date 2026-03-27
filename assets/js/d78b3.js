@@ -1,0 +1,1 @@
+$(document).ready(function(){$('.dropdown-select-wrapper').on('click',function(){$(this).find('.dropdown-btn, .dropdown-popup').toggleClass('active');});$('.close-popup,.dropdown-close-btn').on('click',function(e){$('.dropdown-select-wrapper').find('.dropdown-btn, .dropdown-popup').removeClass('active');e.stopPropagation();});});

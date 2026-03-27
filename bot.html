@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parul University Guide | AI Assistant</title>
+  <meta name="description"
+    content="AI-powered career guidance for students interested in Parul University, Vadodara. Suggestions for 10th and 12th students including courses, fees, and admission at Parul University.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/chatbot.css">
+</head>
+
+<body>
+  <div id="app">
+    <div class="background-blobs">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+
+    <main class="chat-container">
+      <header class="chat-header">
+        <div class="bot-info">
+          <div class="bot-avatar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" width="24" height="24">
+              <path d="M12 2L2 7L12 12L22 7L12 2Z" />
+              <path d="M2 17L12 22L22 17" />
+              <path d="M2 12L12 17L22 12" />
+            </svg>
+          </div>
+          <div class="bot-text">
+            <h2>Parul Uni Guide</h2>
+            <p>Dedicated Parul AI Advisor</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="w-plus-btn" class="action-btn" title="Increase Width">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </button>
+          <button id="w-minus-btn" class="action-btn" title="Decrease Width">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </button>
+          <button id="reset-btn" class="action-btn" title="Reset Chat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" width="18" height="18">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+          </button>
+          <div class="action-btn" title="About">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" width="18" height="18">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="16" x2="12" y2="12" />
+              <line x1="12" y1="8" x2="12.01" y2="8" />
+            </svg>
+          </div>
+        </div>
+      </header>
+
+      <section id="chat-messages" class="chat-messages">
+        <!-- Messages will be injected here -->
+        <div class="message bot-message animate-in">
+          <div class="message-content">
+            Welcome to <strong>Parul Uni Guide</strong>! I specialize in helping students find the perfect course at
+            <strong>Parul University</strong>.
+          </div>
+        </div>
+        <div class="message bot-message animate-in" style="animation-delay: 0.2s">
+          <div class="message-content">
+            To get started, please tell me:
+            <ul>
+              <li>Are you in <strong>10th</strong> or <strong>12th</strong>?</li>
+              <li>What is your <strong>Stream</strong> (Science / Commerce / Arts)?</li>
+              <li>What is your <strong>Total Percentage</strong>?</li>
+            </ul>
+            <em>Example: 12th Science 78%</em>
+          </div>
+        </div>
+      </section>
+
+      <footer class="chat-input-area">
+        <div id="image-preview" class="image-preview" aria-live="polite"></div>
+        <form id="chat-form">
+          <input type="text" id="user-input" placeholder="Type your message..." autocomplete="off">
+          <label for="image-input" id="image-btn" title="Attach Image">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="24" height="24">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <path d="M21 15l-5-5L5 21"></path>
+            </svg>
+          </label>
+          <input type="file" id="image-input" accept="image/*" hidden>
+          <button type="button" id="mic-btn" title="Voice Input">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="24" height="24">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+              <line x1="12" y1="19" x2="12" y2="23"></line>
+              <line x1="8" y1="23" x2="16" y2="23"></line>
+            </svg>
+          </button>
+          <button type="submit" id="send-btn">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M22 2L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </button>
+        </form>
+      </footer>
+    </main>
+  </div>
+  <script src="assets/chatbot.js"></script>
+</body>
+
+</html>

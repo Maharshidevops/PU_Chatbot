@@ -1,0 +1,1 @@
+document.querySelectorAll('.image-box').forEach(box=>{box.addEventListener('click',()=>{box.classList.toggle('active');});});

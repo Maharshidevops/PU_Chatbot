@@ -1,0 +1,1 @@
+window.addEventListener("scroll",function(){const container=document.getElementById("cardsContainer");const containerTop=container.offsetTop;const windowPosition=window.scrollY+window.innerHeight;if(windowPosition>containerTop+100){container.classList.add("show");}});

@@ -1,0 +1,1 @@
+function toggleExplore(){const hiddenExplore=document.getElementById('hidden-explore');const btn=document.getElementById('show-more-btn');if(window.innerWidth<768){hiddenExplore.classList.toggle('show');btn.textContent=hiddenExplore.classList.contains('show')?'Show Less':'Show more';}}

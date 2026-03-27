@@ -1,0 +1,2 @@
+document.addEventListener("DOMContentLoaded",function(){const sections=document.querySelectorAll(".accordion-possibilities .accordion-item");const navLinks=document.querySelectorAll(".nav-link");function changeActiveLink(){let scrollY=window.scrollY;sections.forEach((section,index)=>{if(scrollY>=section.offsetTop-100&&scrollY<section.offsetTop+section.offsetHeight){navLinks.forEach((link)=>link.classList.remove("active"));navLinks[index].classList.add("active");}});}
+window.addEventListener("scroll",changeActiveLink);});
